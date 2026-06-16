@@ -33,7 +33,7 @@ import (
 	gossh "golang.org/x/crypto/ssh"
 )
 
-var validUsername = regexp.MustCompile(`^[a-z_][a-z0-9_\-]{0,31}$`)
+var validUsername = regexp.MustCompile(`^[a-z_][a-z0-9_\-\.]{0,31}$`)
 
 type sshData struct {
 	PublicKey string `json:"public_key"`
