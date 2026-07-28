@@ -89,7 +89,7 @@ func QueryAPI(name string, remote string, displaySSHKeys bool) {
 
 	if err != nil {
 
-		Log("Unable to establish API connection. Using cache for " + name)
+		Log("Unable to build API request for " + name + ": " + err.Error())
 		return
 
 	}
@@ -103,7 +103,7 @@ func QueryAPI(name string, remote string, displaySSHKeys bool) {
 
 	if err != nil {
 
-		Log("Unable to parse keys from client.Do()")
+		Log("API request failed for " + name + ": " + err.Error())
 		return
 
 	}
@@ -119,7 +119,7 @@ func QueryAPI(name string, remote string, displaySSHKeys bool) {
 
 	if err != nil {
 
-		Log("Unable to read body from API request. Using cache for " + name)
+		Log("Unable to read body from API request for " + name + ": " + err.Error())
 		return
 	}
 
