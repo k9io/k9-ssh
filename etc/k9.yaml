@@ -50,6 +50,30 @@ system:
    getpwent: disabled
    getgrent: enabled
 
+   # This section restricts libnss_k9.so API lookups to Key9-managed UIDs and
+   # GIDs (which are assigned IDs above the multiplier threshold). Skipping 
+   # lookups for lower IDs eliminates redundant API calls and noise from 
+   # legacy or missed NSS queries.
+   #
+   # Defaults:
+   #   - UID Multiplier: 5000000
+   #   - GID Multiplier: 2000000
+   #
+   # UI Configuration Path:
+   #   Settings -> Account Settings -> Operating System Settings [OS]
+   #
+   # Parameters:
+   #   log_misses : When enabled, logs a syslog entry whenever libnss_k9.so 
+   #                bypasses a lookup for an ID below the threshold.
+   #
+   # WARNING:
+   #   Values in this file MUST match the Key9 Web UI settings. A mismatch will 
+   #   cause lookup failures and break system account resolution.
+
+   uid_multipler: 5000000
+   gid_multipler: 2000000
+   log_misses: false
+
 ################################################################################
 # authentication: This section configures how your system will authenticate with
 # Key9. The authentication data is used for public key retrieval (k9-ssh), 
