@@ -47,7 +47,7 @@ type Configuration struct {
 	}
 
 	Urls struct {
-		QuerySSHKeys  string `yaml:"query_ssh_keys"`
+		QuerySSHKeys string `yaml:"query_ssh_keys"`
 	}
 }
 

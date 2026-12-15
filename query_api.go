@@ -70,7 +70,9 @@ func QueryAPI(name string, remote string, displaySSHKeys bool) {
 		type remotePayload struct {
 			Remote string `json:"remote"`
 		}
+
 		postData, _ = json.Marshal(remotePayload{Remote: remote})
+
 		Log("Sending user '" + name + "' remote string: " + remote)
 
 	} else {
